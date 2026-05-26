@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rede credenciada Paraná</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="title-block">
+          <p>Apoio ao corretor</p>
+          <h1>Rede credenciada Paraná</h1>
+        </div>
+        <div class="metrics" aria-label="Resumo da base">
+          <div>
+            <strong id="metricProviders">0</strong>
+            <span>prestadores</span>
+          </div>
+          <div>
+            <strong id="metricCities">0</strong>
+            <span>cidades</span>
+          </div>
+          <div>
+            <strong id="metricSpecialties">0</strong>
+            <span>especialidades</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="command-bar" aria-label="Pesquisa e ações">
+        <label class="search-field" for="globalSearch">
+          <span aria-hidden="true">Buscar</span>
+          <input
+            id="globalSearch"
+            type="search"
+            autocomplete="off"
+            placeholder="Nome, cidade ou especialidade"
+          />
+        </label>
+        <div class="actions">
+          <button id="clearButton" class="secondary-button" type="button">Limpar</button>
+          <button id="pdfButton" class="primary-button" type="button">Exportar PDF</button>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <aside class="filters-panel" aria-label="Filtros">
+          <div class="panel-title">
+            <h2>Filtros</h2>
+            <span id="activeFilterCount">0 ativos</span>
+          </div>
+          <div id="filtersRoot" class="filters-root"></div>
+        </aside>
+
+        <section class="results-panel" aria-label="Resultados">
+          <div class="result-status">
+            <div>
+              <strong id="resultCount">0 registros</strong>
+              <span id="resultContext">na seleção atual</span>
+            </div>
+            <div id="selectedChips" class="selected-chips" aria-label="Filtros selecionados"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Prestador</th>
+                  <th>Plano</th>
+                  <th>Especialidade</th>
+                  <th>Tipo</th>
+                  <th>Localização</th>
+                  <th>Contato</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+
+          <div id="emptyState" class="empty-state" hidden>
+            Nenhum prestador encontrado.
+          </div>
+
+          <button id="loadMoreButton" class="load-more" type="button" hidden>
+            Mostrar mais
+          </button>
+        </section>
+      </main>
+    </div>
+
+    <section id="printArea" class="print-area" aria-hidden="true"></section>
+
+    <script src="assets/data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
